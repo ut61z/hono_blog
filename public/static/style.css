@@ -81,6 +81,8 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
+  /* overall display scale: 90% (owner felt the text was too large) */
+  zoom: 0.9;
 }
 
 /* spray grain (BALANCE: 30%) */
