@@ -125,21 +125,10 @@ header {
   padding-bottom: 14px;
 }
 
-.site-spec {
+.site-bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  font-size: 0.72em;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  opacity: 1;
-}
-
-.site-spec .reg {
-  opacity: var(--reg-op);
-  font-weight: 700;
-  color: var(--ink);
 }
 
 header h1 {
