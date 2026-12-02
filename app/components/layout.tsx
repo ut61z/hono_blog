@@ -5,7 +5,7 @@ const styles = {
     display: grid;
     grid-template-columns: auto 980px auto;
     grid-template-rows: 90px 1fr 90px;
-    font-family: 'Avenir','Yu Gothic','ヒラギノ角ゴシック','メイリオ',sans-serif;
+    font-family: 'UDEV Gothic','BIZ UD Gothic','JetBrains Mono',monospace;
   `,
   header: css`
     margin-left: 12px;
