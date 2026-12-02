@@ -30,7 +30,7 @@ export default function Activity() {
     <div>
       <h2>Contributions</h2>
       <div class="activity-summary">
-        <p>Total Posts: <strong>{totalPosts}</strong> posts</p>
+        <p>Total Posts: <strong class="stamp-count">{totalPosts}</strong> posts</p>
         <div class="yearly-summary">
           {years.map(year => (
             <span class="year-stat">
