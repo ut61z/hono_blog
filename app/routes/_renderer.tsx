@@ -17,10 +17,7 @@ export default jsxRenderer(({ children, title, frontmatter }) => {
       </head>
       <body>
         <header>
-          <div class='site-spec'>
-            <span>
-              <span class='reg'>+</span> FIG.01 — BLOG / OCHRE × VIOLET
-            </span>
+          <div class='site-bar'>
             <button id='theme-toggle' class='theme-toggle' type='button'>
               DARK
             </button>

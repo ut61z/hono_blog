@@ -4,8 +4,9 @@
      WALL OCHRE      light #F0E6CC / dark #221B0E
      ACC ULTRAVIOLET #7C3AED (both modes, <= 5% of a view)
      ACC2            none
-     BALANCE         STREET 50 / TECH 50, GRAIN 30%, ROTATE 1.6deg,
+     BALANCE         STREET 50 / TECH 50, GRAIN 30%,
                      REG MID (opacity .55), GRID + 1 BREAK
+                     (ROTATE is not used: no tilted elements, per owner's preference)
    ============================================================ */
 
 @font-face {
@@ -65,8 +66,6 @@
 
 :root {
   --grain: 0.3;
-  --tilt: 1.6deg;
-  --tilt-neg: -1.6deg;
   --reg-op: 0.55;
   --font: 'UDEV Gothic', 'BIZ UD Gothic', 'JetBrains Mono', monospace;
 }
@@ -82,6 +81,8 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
+  /* overall display scale: 90% (owner felt the text was too large) */
+  zoom: 0.9;
 }
 
 /* spray grain (BALANCE: 30%) */
@@ -124,21 +125,10 @@ header {
   padding-bottom: 14px;
 }
 
-.site-spec {
+.site-bar {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
-  gap: 12px;
-  font-size: 0.72em;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  opacity: 1;
-}
-
-.site-spec .reg {
-  opacity: var(--reg-op);
-  font-weight: 700;
-  color: var(--ink);
 }
 
 header h1 {
@@ -161,7 +151,6 @@ header h1 a {
   border: 1.5px solid var(--ink);
   padding: 3px 10px;
   cursor: pointer;
-  transform: rotate(var(--tilt-neg));
 }
 
 .theme-toggle:hover {
@@ -187,7 +176,6 @@ article {
 article h2,
 main h2 {
   display: inline-block;
-  transform: rotate(var(--tilt-neg));
   background: var(--ink);
   color: var(--bg);
   padding: 2px 12px;
@@ -280,18 +268,63 @@ footer {
   font-size: 0.88em;
 }
 
-/* Contribution Grid Styles */
+/* Contribution Grid Styles — specimen sheet treatment */
 .contribution-grid {
+  position: relative;
   margin: 20px 0;
-  padding: 20px;
+  padding: 28px 20px 20px;
   background: var(--surface);
   border: 1.5px solid var(--ink);
+}
+
+/* ruler ticks along the top edge (TECH side) */
+.contribution-grid::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 8px;
+  opacity: var(--reg-op);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 12px
+  );
+  -webkit-mask: linear-gradient(180deg, #000 0 4px, transparent 4px);
+  mask: linear-gradient(180deg, #000 0 4px, transparent 4px);
+}
+
+/* registration mark, bottom right corner */
+.contribution-grid::after {
+  content: '+';
+  position: absolute;
+  right: 8px;
+  bottom: 2px;
+  font-size: 1.1em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+  opacity: var(--reg-op);
 }
 
 .contribution-grid h3 {
   margin: 0 0 15px 0;
   font-size: 1.2em;
   color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.contribution-grid h3::before {
+  content: '+ ';
+  opacity: var(--reg-op);
+}
+
+.contribution-grid h3::after {
+  content: ' — WEEKLY POSTS';
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  color: var(--muted);
 }
 
 .grid-container {
@@ -322,6 +355,7 @@ footer {
 
 .grid-cell.level-3 {
   background-color: var(--grid-3);
+  box-shadow: inset 0 0 0 1.5px var(--surface);
 }
 
 .grid-legend {
@@ -329,7 +363,9 @@ footer {
   align-items: center;
   justify-content: flex-end;
   gap: 8px;
-  font-size: 0.8em;
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: var(--muted);
 }
 
@@ -340,16 +376,48 @@ footer {
 
 /* Activity Page Styles */
 .activity-summary {
+  position: relative;
   background: var(--surface);
   border: 1.5px solid var(--ink);
-  padding: 20px;
+  padding: 28px 20px 20px;
   margin: 20px 0;
+}
+
+/* ruler ticks, same specimen treatment as the grids */
+.activity-summary::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  right: 12px;
+  height: 4px;
+  opacity: var(--reg-op);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ink) 0 1px,
+    transparent 1px 12px
+  );
 }
 
 .activity-summary p {
   margin: 0 0 15px 0;
   font-size: 1.1em;
   color: var(--ink);
+}
+
+/* circled number motif for the total count */
+.stamp-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  height: 2em;
+  padding: 0 0.3em;
+  border: 2px solid var(--acc);
+  border-radius: 50%;
+  color: var(--acc-tx);
+  line-height: 1;
+  vertical-align: middle;
 }
 
 .yearly-summary {
@@ -361,7 +429,9 @@ footer {
 .year-stat {
   padding: 8px 12px;
   background: var(--surface-2);
-  font-size: 0.9em;
+  border: 1px dashed var(--line);
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
   color: var(--muted);
 }
 
@@ -372,14 +442,29 @@ footer {
 }
 
 .nav-links a {
-  color: var(--acc-tx);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  display: inline-block;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  padding: 6px 14px;
+  text-decoration: none;
+  letter-spacing: 0.08em;
   font-size: 0.9em;
 }
 
+.nav-links a::after {
+  content: ' →';
+  color: var(--acc-tx);
+}
+
 .nav-links a:hover {
-  color: var(--ink);
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--on-acc);
+}
+
+.nav-links a:hover::after {
+  color: var(--on-acc);
 }
 
 @media (max-width: 768px) {
