@@ -4,8 +4,9 @@
      WALL OCHRE      light #F0E6CC / dark #221B0E
      ACC ULTRAVIOLET #7C3AED (both modes, <= 5% of a view)
      ACC2            none
-     BALANCE         STREET 50 / TECH 50, GRAIN 30%, ROTATE 1.6deg,
+     BALANCE         STREET 50 / TECH 50, GRAIN 30%,
                      REG MID (opacity .55), GRID + 1 BREAK
+                     (ROTATE is not used: no tilted elements, per owner's preference)
    ============================================================ */
 
 @font-face {
@@ -65,8 +66,6 @@
 
 :root {
   --grain: 0.3;
-  --tilt: 1.6deg;
-  --tilt-neg: -1.6deg;
   --reg-op: 0.55;
   --font: 'UDEV Gothic', 'BIZ UD Gothic', 'JetBrains Mono', monospace;
 }
@@ -161,7 +160,6 @@ header h1 a {
   border: 1.5px solid var(--ink);
   padding: 3px 10px;
   cursor: pointer;
-  transform: rotate(var(--tilt-neg));
 }
 
 .theme-toggle:hover {
@@ -187,7 +185,6 @@ article {
 article h2,
 main h2 {
   display: inline-block;
-  transform: rotate(var(--tilt-neg));
   background: var(--ink);
   color: var(--bg);
   padding: 2px 12px;
