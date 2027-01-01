@@ -34,8 +34,8 @@ importers:
         specifier: ^4.20260702.1
         version: 4.20260702.1
       '@hono/vite-build':
-        specifier: ^1.11.1
-        version: 1.11.1(hono@4.13.23)
+        specifier: ^1.13.0
+        version: 1.13.0(hono@4.13.23)
       '@hono/vite-cloudflare-pages':
         specifier: ^0.4.3
         version: 0.4.3(hono@4.13.23)
@@ -440,8 +440,8 @@ packages:
     peerDependencies:
       hono: ^4
 
-  '@hono/vite-build@1.11.1':
-    resolution: {integrity: sha512-EQJmFL7G+71MXZQ/mmywNl4qW6DSyjTdC30cq7mlDS451a1/jE86old0M2DCWzNGCO50sv7CzQDYkz4L5dq5VQ==}
+  '@hono/vite-build@1.13.0':
+    resolution: {integrity: sha512-L7mRCcB7e4nLZwXwyYMRok7H3NS4CKBPq3f2XsyDi2XpdDx5Sjlmc0lXVWI58BdPcbSq7ZcnMRS9SRDg+A2Ytw==}
     engines: {node: '>=18.14.1'}
     peerDependencies:
       hono: '*'
@@ -2878,7 +2878,7 @@ snapshots:
     dependencies:
       hono: 4.13.23
 
-  '@hono/vite-build@1.11.1(hono@4.13.23)':
+  '@hono/vite-build@1.13.0(hono@4.13.23)':
     dependencies:
       hono: 4.13.23
 

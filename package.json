@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20260702.1",
-    "@hono/vite-build": "^1.11.1",
+    "@hono/vite-build": "^1.13.0",
     "@hono/vite-cloudflare-pages": "^0.4.3",
     "@hono/vite-dev-server": "^0.26.1",
     "@testing-library/dom": "^10.4.2",
